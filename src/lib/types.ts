@@ -24,6 +24,15 @@ export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
   'Other'
 ];
 
+export const CATEGORY_ICONS = {
+  'Food': '🍕',
+  'Transportation': '🚗',
+  'Entertainment': '🎬',
+  'Shopping': '🛍️',
+  'Bills': '📋',
+  'Other': '📦'
+} as const;
+
 export interface ExpenseFilters {
   category?: ExpenseCategory;
   startDate?: string;
