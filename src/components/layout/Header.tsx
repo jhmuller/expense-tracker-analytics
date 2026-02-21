@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/Button';
 import { Expense } from '@/lib/types';
 import { exportToCSV } from '@/utils/export';
-import { Download, DollarSign } from 'lucide-react';
+import { Download, DollarSign, Moon } from 'lucide-react';
 
 interface HeaderProps {
   expenses: Expense[];
@@ -29,14 +29,19 @@ export const Header = ({ expenses }: HeaderProps) => {
             </h1>
           </div>
           
-          <Button
-            variant="outline"
-            onClick={handleExport}
-            disabled={expenses.length === 0}
-          >
-            <Download className="h-4 w-4 mr-2" />
-            Export CSV
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm">
+              <Moon className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              disabled={expenses.length === 0}
+            >
+              <Download className="h-4 w-4 mr-2" />
+              Export CSV
+            </Button>
+          </div>
         </div>
       </div>
     </header>
