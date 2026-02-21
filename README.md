@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Expense Tracker
+
+A modern, professional expense tracking web application built with Next.js 14, TypeScript, and Tailwind CSS. Track your personal finances with an intuitive interface, visual analytics, and export capabilities.
+
+## Features
+
+- **Add & Manage Expenses**: Create, edit, and delete expenses with validation
+- **Smart Filtering**: Filter by date range, category, and search descriptions
+- **Visual Analytics**: Interactive charts showing spending patterns and category breakdowns
+- **Dashboard Summary**: Overview cards with total spending, monthly totals, and top categories
+- **Data Export**: Export expenses to CSV format
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Data Persistence**: Uses localStorage to save your data
+
+## Categories
+
+- Food
+- Transportation
+- Entertainment
+- Shopping
+- Bills
+- Other
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn package manager
+
+### Installation
+
+1. Clone or download this repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) (or the port shown in terminal) in your browser
+
+### Building for Production
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to Use
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Adding Expenses
+1. Fill out the expense form on the left side of the page
+2. Enter amount, select category, add description, and choose date
+3. Click "Add Expense" to save
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Managing Expenses
+- **View**: All expenses appear in the list on the right side
+- **Search**: Use the search box to find specific expenses
+- **Filter**: Filter by category and date range
+- **Edit**: Click the edit icon on any expense to modify it
+- **Delete**: Click the trash icon to remove an expense
 
-## Learn More
+### Dashboard & Analytics
+- View summary cards showing total and monthly spending
+- See your top spending category
+- Analyze spending patterns with interactive charts
+- View category breakdown with visual progress bars
 
-To learn more about Next.js, take a look at the following resources:
+### Exporting Data
+Click the "Export CSV" button in the header to download your expenses as a CSV file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                    # Next.js app router pages
+├── components/
+│   ├── ui/                # Reusable UI components
+│   ├── forms/             # Form components
+│   ├── charts/            # Chart components
+│   └── layout/            # Layout components
+├── hooks/                 # Custom React hooks
+├── lib/                   # Core types and storage
+└── utils/                 # Utility functions
+```
 
-## Deploy on Vercel
+## Technologies Used
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Next.js 14**: React framework with App Router
+- **TypeScript**: Type safety and better development experience
+- **Tailwind CSS**: Utility-first CSS framework for styling
+- **Recharts**: Interactive charts for data visualization
+- **Lucide React**: Modern icon library
+- **date-fns**: Date manipulation and formatting
+- **LocalStorage**: Client-side data persistence
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+
+### Available Scripts
+
+- `npm run dev`: Start development server
+- `npm run build`: Build for production
+- `npm start`: Start production server
+- `npm run lint`: Run ESLint for code quality
+
+### Adding New Features
+
+The application is built with modularity in mind:
+
+1. **Types**: Add new interfaces in `src/lib/types.ts`
+2. **Storage**: Extend storage functions in `src/lib/storage.ts`
+3. **Components**: Create new components in appropriate directories
+4. **Utilities**: Add helper functions in `src/utils/`
+
+## License
+
+This project is open source and available under the MIT License.
