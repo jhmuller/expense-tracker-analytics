@@ -1,17 +1,56 @@
 'use client';
 
+import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { ExpenseSummary } from '@/lib/types';
+import { Button } from '@/components/ui/Button';
+import { CloudExportHub } from '@/components/CloudExportHub';
+import { Expense, ExpenseSummary } from '@/lib/types';
 import { formatCurrency } from '@/utils/currency';
-import { DollarSign, TrendingUp, PieChart } from 'lucide-react';
+import { DollarSign, TrendingUp, PieChart, Cloud, Zap, Share2 } from 'lucide-react';
 
 interface DashboardProps {
   summary: ExpenseSummary;
+  expenses: Expense[];
 }
 
-export const Dashboard = ({ summary }: DashboardProps) => {
+export const Dashboard = ({ summary, expenses }: DashboardProps) => {
+  const [isCloudExportOpen, setIsCloudExportOpen] = useState(false);
+
   return (
     <div className="space-y-8">
+      {/* Header with Cloud Export */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-gray-600">Overview of your expense data and cloud integrations</p>
+        </div>
+        
+        {/* Cloud Export Button */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+              <span>3 services connected</span>
+            </div>
+            <span>•</span>
+            <span>{expenses.length} records ready</span>
+          </div>
+          
+          <Button 
+            onClick={() => setIsCloudExportOpen(true)}
+            className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 hover:from-blue-700 hover:via-purple-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+          >
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Cloud className="h-5 w-5" />
+                <Zap className="h-3 w-3 absolute -top-1 -right-1 text-yellow-300" />
+              </div>
+              <span className="font-medium">Cloud Export Hub</span>
+              <Share2 className="h-4 w-4" />
+            </div>
+          </Button>
+        </div>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -87,6 +126,13 @@ export const Dashboard = ({ summary }: DashboardProps) => {
           </CardContent>
         </Card>
       )}
+
+      {/* Cloud Export Hub */}
+      <CloudExportHub
+        isOpen={isCloudExportOpen}
+        onClose={() => setIsCloudExportOpen(false)}
+        expenses={expenses}
+      />
     </div>
   );
 };

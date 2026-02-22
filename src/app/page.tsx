@@ -44,7 +44,7 @@ export default function Home() {
       
       <main className="max-w-6xl mx-auto px-6 py-12">
         <div className="space-y-12">
-          <Dashboard summary={summary} />
+          <Dashboard summary={summary} expenses={expenses} />
           
           <ExpenseForm
             onSubmit={editingExpense ? handleEditExpense : handleAddExpense}
