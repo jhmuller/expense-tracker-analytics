@@ -1,17 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import { Download, DollarSign, Moon } from 'lucide-react';
+import { Expense } from '@/lib/types';
 import { Button } from '@/components/ui/Button';
 import { ExportModal } from '@/components/ExportModal';
-import { Expense } from '@/lib/types';
-import { Download, DollarSign, Moon } from 'lucide-react';
 
 interface HeaderProps {
   expenses: Expense[];
 }
 
 export const Header = ({ expenses }: HeaderProps) => {
-  const [isExportOpen, setIsExportOpen] = useState(false);
+  const [showExport, setShowExport] = useState(false);
 
   return (
     <>
@@ -20,9 +20,7 @@ export const Header = ({ expenses }: HeaderProps) => {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center">
               <DollarSign className="h-8 w-8 text-blue-600" />
-              <h1 className="ml-2 text-xl font-semibold text-gray-900">
-                Expense Tracker
-              </h1>
+              <h1 className="ml-2 text-xl font-semibold text-gray-900">Expense Tracker</h1>
             </div>
 
             <div className="flex gap-2">
@@ -31,7 +29,7 @@ export const Header = ({ expenses }: HeaderProps) => {
               </Button>
               <Button
                 variant="outline"
-                onClick={() => setIsExportOpen(true)}
+                onClick={() => setShowExport(true)}
                 disabled={expenses.length === 0}
               >
                 <Download className="h-4 w-4 mr-2" />
@@ -42,11 +40,9 @@ export const Header = ({ expenses }: HeaderProps) => {
         </div>
       </header>
 
-      <ExportModal
-        isOpen={isExportOpen}
-        onClose={() => setIsExportOpen(false)}
-        expenses={expenses}
-      />
+      {showExport && (
+        <ExportModal expenses={expenses} onClose={() => setShowExport(false)} />
+      )}
     </>
   );
 };
