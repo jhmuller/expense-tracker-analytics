@@ -7,6 +7,7 @@ import { ExpenseForm } from '@/components/forms/ExpenseForm';
 import { ExpenseList } from '@/components/ExpenseList';
 import { Dashboard } from '@/components/Dashboard';
 import { ExpenseChart } from '@/components/charts/ExpenseChart';
+import { AnalyticsDashboard } from '@/components/analytics/AnalyticsDashboard';
 import { Expense } from '@/lib/types';
 
 export default function Home() {
@@ -59,7 +60,10 @@ export default function Home() {
           />
           
           {expenses.length > 0 && (
-            <ExpenseChart expenses={expenses} />
+            <div className="space-y-12">
+              <ExpenseChart expenses={expenses} />
+              <AnalyticsDashboard expenses={expenses} />
+            </div>
           )}
         </div>
       </main>
